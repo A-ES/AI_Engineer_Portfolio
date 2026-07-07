@@ -3,7 +3,6 @@ import { ArrowUpRight, Brain, Cpu, Database, Layers, ArrowRight } from "lucide-r
 import { GithubIcon } from "./ui/BrandIcons";
 import { motion } from "framer-motion";
 
-// Custom Animated Flow Component
 function FlowDiagram({ nodes }) {
   const [activeEdge, setActiveEdge] = useState(0);
 
@@ -18,7 +17,6 @@ function FlowDiagram({ nodes }) {
     <div className="flex flex-wrap items-center justify-start gap-2.5 my-6 p-4 bg-[#050505] border border-gray-900 rounded-lg font-mono text-[10px] text-gray-400">
       {nodes.map((node, idx) => {
         const isCurrent = activeEdge === idx;
-        const isNext = (activeEdge + 1) % nodes.length === idx;
         return (
           <React.Fragment key={idx}>
             <div 
@@ -35,10 +33,9 @@ function FlowDiagram({ nodes }) {
                 <span className="text-gray-800">→</span>
                 {isCurrent && (
                   <motion.span 
-                    layoutId="pulse-dot"
                     className="absolute h-1.5 w-1.5 rounded-full bg-cyan-400"
-                    initial={{ left: 0 }}
-                    animate={{ left: "100%" }}
+                    initial={{ left: 0, opacity: 0 }}
+                    animate={{ left: "80%", opacity: [0, 1, 1, 0] }}
                     transition={{ duration: 1.8, ease: "linear" }}
                   />
                 )}

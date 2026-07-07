@@ -109,7 +109,7 @@ export function ArchitectureShowcase() {
   // Returns coordinates for a grid layout inside our wrapper
   const getCoordinates = (nodeId) => {
     const coords = {
-      client: { x: 10, y: 15 },
+      client: { x: 20, y: 15 },
       api: { x: 50, y: 15 },
       router: { x: 50, y: 50 },
       rsi: { x: 10, y: 50 },
@@ -124,7 +124,7 @@ export function ArchitectureShowcase() {
   return (
     <section id="architecture" className="py-24 bg-[#050505] px-6 border-b border-gray-900 relative">
       <div className="max-w-7xl mx-auto">
-        
+
         {/* Section Header */}
         <div className="flex flex-col items-start text-left mb-16">
           <div className="flex items-center gap-2 border border-cyan-500/20 bg-cyan-950/20 px-3 py-1 rounded-full mb-4">
@@ -143,22 +143,22 @@ export function ArchitectureShowcase() {
 
         {/* Workbench Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left: SVG Diagram Container */}
           <div className="lg:col-span-8 bg-[#0a0a0a] border border-gray-900 rounded-xl p-8 aspect-square sm:aspect-[16/10] lg:aspect-auto lg:h-[460px] relative overflow-hidden flex items-center justify-center select-none">
-            
+
             {/* SVG Connections Overlay */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-              {nodes.map((n) => 
+            <svg viewBox="0 0 600 400" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none z-0">
+              {nodes.map((n) =>
                 n.connections.map((targetId) => {
                   // Only draw one line per pair (avoid duplicates)
                   if (nodes.indexOf(n) > nodes.findIndex(node => node.id === targetId)) return null;
-                  
+
                   const from = getCoordinates(n.id);
                   const to = getCoordinates(targetId);
-                  
+
                   const isNodeSelected = selectedNodeId === n.id || selectedNodeId === targetId;
-                  
+
                   return (
                     <g key={`${n.id}-${targetId}`}>
                       {/* Base connection line */}
@@ -196,15 +196,13 @@ export function ArchitectureShowcase() {
                   <button
                     key={node.id}
                     onClick={() => setSelectedNodeId(node.id)}
-                    className={`${node.gridArea} self-center justify-self-center z-10 flex flex-col items-center justify-center p-3 rounded-lg border w-[110px] sm:w-[130px] transition-all hover:scale-[1.03] ${
-                      isSelected
-                        ? "bg-purple-950/20 border-purple-500 text-purple-300 shadow-[0_0_20px_rgba(147,51,234,0.2)]"
-                        : "bg-[#101010]/80 border-gray-900 text-gray-400 hover:border-gray-800"
-                    }`}
+                    className={`${node.gridArea} self-center justify-self-center z-10 flex flex-col items-center justify-center p-3 rounded-lg border w-[110px] sm:w-[130px] transition-all hover:scale-[1.03] ${isSelected
+                      ? "bg-purple-950/20 border-purple-500 text-purple-300 shadow-[0_0_20px_rgba(147,51,234,0.2)]"
+                      : "bg-[#101010]/80 border-gray-900 text-gray-400 hover:border-gray-800"
+                      }`}
                   >
-                    <div className={`p-2 rounded-md mb-2 ${
-                      isSelected ? "bg-purple-500/20 text-purple-300" : "bg-[#050505] text-gray-500"
-                    }`}>
+                    <div className={`p-2 rounded-md mb-2 ${isSelected ? "bg-purple-500/20 text-purple-300" : "bg-[#050505] text-gray-500"
+                      }`}>
                       {node.icon}
                     </div>
                     <span className="text-[10px] font-mono font-bold tracking-tight text-center">
