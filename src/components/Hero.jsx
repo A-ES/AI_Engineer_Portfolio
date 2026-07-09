@@ -1,56 +1,12 @@
-import React, { useState, useEffect } from "react";
-import { ArrowRight, Download, Terminal, ChevronRight, Play } from "lucide-react";
+import React, { Suspense } from "react";
+import { ArrowRight, Download, ChevronRight, Play } from "lucide-react";
 import { motion } from "framer-motion";
 import RotatingText from "./ui/RotatingText";
+import { GlobePlaceholder } from "./StarlinkGlobe";
+
+const StarlinkGlobe = React.lazy(() => import("./StarlinkGlobe"));
 
 export function Hero() {
-  const [terminalText, setTerminalText] = useState("");
-  const logs = [
-    "$ npx abrar-agent init --remediate-ci",
-    "✔ Intercepted GitHub Action Failure (Job: test-runner, Run #1209)",
-    "⚡ Initiated Repository Structure Indexing (RSI) [142 modules mapped]",
-    "🧠 Invoked Few-shot RAG (vector database pgvector search match: 94.2%)",
-    "🤖 LangGraph Agent State: [REMEDIATE_SYNTAX_ERROR]",
-    "⚙ Constructing draft workspace changes (Diff size: +12, -4)...",
-    "🧪 Running verify test sandbox... PASS (0.42s)",
-    "🚀 Autocommitted branch: abrar/patch-ci-1209",
-    "✔ Opened GitHub Pull Request #14: Fix type safety in user schema",
-    "★ Session completed. Developer debugging time saved: 42 minutes."
-  ];
-
-  // Simple sequential line typewriter for terminal
-  useEffect(() => {
-    let active = true;
-    let currentLine = 0;
-    let charIndex = 0;
-    let timer;
-
-    const typeChar = () => {
-      if (!active) return;
-      if (currentLine >= logs.length) return;
-      
-      const line = logs[currentLine];
-      if (!line) return;
-
-      if (charIndex < line.length) {
-        setTerminalText((prev) => prev + line[charIndex]);
-        charIndex++;
-        timer = setTimeout(typeChar, line.startsWith("$") ? 25 : 8);
-      } else {
-        setTerminalText((prev) => prev + "\n");
-        currentLine++;
-        charIndex = 0;
-        timer = setTimeout(typeChar, 400); // Pause between lines
-      }
-    };
-
-    timer = setTimeout(typeChar, 800);
-
-    return () => {
-      active = false;
-      clearTimeout(timer);
-    };
-  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -80,11 +36,11 @@ export function Hero() {
       {/* Subtle background radial mask to preserve canvas visibility but add deep vignetting */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#050505]/40 to-[#050505] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-center relative z-10">
         
         {/* Left: Copywrite Content */}
         <motion.div 
-          className="lg:col-span-8 flex flex-col text-left"
+          className="order-2 md:order-1 md:col-span-7 lg:col-span-7 flex flex-col text-left"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -109,7 +65,7 @@ export function Hero() {
             <span className="text-xl sm:text-2xl md:text-3xl font-mono text-gray-500 uppercase tracking-widest mt-2">
               Building
             </span>
-            <div className="h-[40px] sm:h-[58px] md:h-[76px] lg:h-[92px] w-full flex items-center mt-1 overflow-hidden flex-nowrap">
+            <div className="h-[36px] sm:h-[44px] md:h-[56px] lg:h-[72px] xl:h-[84px] w-full flex items-center mt-1 overflow-hidden flex-nowrap">
               <RotatingText
                 texts={[
                   "Agents",
@@ -131,7 +87,7 @@ export function Hero() {
                   "Episodic Memory",
                   "AI Workflows"
                 ]}
-                mainClassName="text-purple-400 text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase select-none"
+                mainClassName="text-purple-400 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight uppercase select-none"
                 staggerFrom="center"
                 staggerDuration={0.025}
                 rotationInterval={3000}
@@ -189,43 +145,16 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right: Technical Mock Terminal Console */}
+        {/* Right: Interactive 3D Starlink Globe */}
         <motion.div 
-          className="lg:col-span-4 w-full aspect-[4/3] max-w-lg lg:max-w-none mx-auto bg-[#0a0a0a]/85 border border-gray-900 rounded-xl p-4 shadow-2xl backdrop-blur-md relative overflow-hidden"
-          initial={{ opacity: 0, scale: 0.95, x: 20 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="order-1 md:order-2 md:col-span-5 lg:col-span-5 w-full h-[320px] sm:h-[400px] md:h-[450px] lg:h-[550px] max-w-lg lg:max-w-none mx-auto relative overflow-visible md:-mt-8 lg:-mt-16 flex items-center justify-center"
+          initial={{ opacity: 0, scale: 0.9, y: 15 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1.0, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Top Bar */}
-          <div className="flex items-center justify-between border-b border-gray-900 pb-3 mb-4">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-red-500/40" />
-              <span className="w-3 h-3 rounded-full bg-yellow-500/40" />
-              <span className="w-3 h-3 rounded-full bg-green-500/40" />
-            </div>
-            <span className="text-[11px] font-mono text-gray-600 flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5" />
-              agent-remediate.sh
-            </span>
-            <span className="w-5" />
-          </div>
-
-          {/* Console Text */}
-          <div className="font-mono text-xs text-left h-[calc(100%-40px)] overflow-y-auto leading-relaxed select-none">
-            <pre className="text-gray-400 whitespace-pre-wrap font-mono">
-              {terminalText}
-              <span className="animate-pulse font-extrabold text-purple-400">|</span>
-            </pre>
-          </div>
-
-          {/* Decorative Corner Grid */}
-          <div className="absolute bottom-2 right-2 opacity-5 pointer-events-none">
-            <div className="grid grid-cols-4 gap-1">
-              {Array.from({ length: 16 }).map((_, i) => (
-                <div key={i} className="w-1.5 h-1.5 bg-white rounded-full" />
-              ))}
-            </div>
-          </div>
+          <Suspense fallback={<GlobePlaceholder />}>
+            <StarlinkGlobe />
+          </Suspense>
         </motion.div>
 
       </div>
